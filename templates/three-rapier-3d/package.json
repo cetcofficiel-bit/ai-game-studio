@@ -1,0 +1,47 @@
+{
+  "name": "__GAME_SLUG__",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "build:e2e": "vite build --mode e2e",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check:assets": "node scripts/studio/check-assets.mjs",
+    "check:budget": "node scripts/studio/check-budget.mjs",
+    "verify": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run check:assets && npm run build && npm run check:budget"
+  },
+  "studio": {
+    "budget": {
+      "codeGzipKb": 1900,
+      "totalMb": 25
+    }
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.0.0",
+    "@types/three": "0.188.0",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules
+.claude/settings.local.json
+.claude/.leases
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log

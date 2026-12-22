@@ -1,0 +1,64 @@
+body {
+  background: #b9d3dc;
+  font:
+    16px/1.4 system-ui,
+    sans-serif;
+}
+.hud {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  z-index: 5;
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: rgb(16 29 44 / 80%);
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.fatal {
+  margin: 20vh auto;
+  max-width: 420px;
+  padding: 0 16px;
+  color: #101d2c;
+}
+.join {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  padding: 16px;
+  background: #b9d3dc;
+  color: #101d2c;
+  touch-action: auto;
+}
+.join h1 {
+  margin: 0;
+}
+.join input,
+.join button {
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 1px solid #16324f;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 18px;
+}
+.join button {
+  background: #16324f;
+  color: #fff;
+}
+.join [role='alert'] {
+  min-height: 1.4em;
+  margin: 0;
+  color: #9a1f1f;
+}
+.scores {
+  list-style: none;
+}
+.scores .is-away {
+  opacity: 0.5;
+}

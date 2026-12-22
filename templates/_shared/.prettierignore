@@ -1,0 +1,9 @@
+dist
+dist-e2e
+dist-server
+playwright-report
+test-results
+package-lock.json
+.claude
+.studio.json
+*.md

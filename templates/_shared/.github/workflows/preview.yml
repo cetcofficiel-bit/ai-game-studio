@@ -1,0 +1,63 @@
+# main → racine du site ; develop → /develop/ ; chaque PR → /previews/pr-N/
+name: Mise en ligne
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+permissions:
+  contents: read
+jobs:
+  build:
+    # Les PR venant d'un fork n'ont pas le droit d'écrire dans le dépôt : pas de préversion.
+    if: github.event_name == 'push' || (github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run build
+        env:
+          # Une préversion ne doit pas toucher aux sauvegardes du jeu publié.
+          VITE_SAVE_SCOPE: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || (github.ref_name == 'main' && 'prod' || github.ref_name) }}
+          VITE_SERVER_URL: ${{ vars.VITE_SERVER_URL }}
+      - uses: actions/upload-artifact@v4
+        with: { name: site, path: dist, retention-days: 3 }
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write, pages: write, pull-requests: write }
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PAGES_TOKEN: ${{ github.token }}
+      TARGET: ${{ github.event_name == 'pull_request' && format('previews/pr-{0}', github.event.number) || (github.ref_name == 'main' && '.' || github.ref_name) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { name: site, path: site }
+      - run: ./scripts/studio/deploy-pages.sh publish site "$TARGET"
+      - name: Demander la mise à jour de GitHub Pages
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "::warning::GitHub Pages n'est pas activé (Settings → Pages → branche gh-pages)."
+      - name: Donner le lien dans la PR
+        if: github.event_name == 'pull_request'
+        env:
+          PR: ${{ github.event.number }}
+        run: |
+          url="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/$TARGET/"
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none \
+            --body "Préversion jouable (${GITHUB_SHA:0:7}) : $url"
+  cleanup:
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    env:
+      PAGES_TOKEN: ${{ github.token }}
+      TARGET: previews/pr-${{ github.event.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: ./scripts/studio/deploy-pages.sh remove "$TARGET"
