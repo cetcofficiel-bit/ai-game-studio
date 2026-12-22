@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Rng } from '../../../src/studio/rng';
+import { Rng, seedFromUrl } from '../../../src/studio/rng';
 
 describe('Rng', () => {
   it('donne la même suite pour la même graine et reprend après sauvegarde', () => {
@@ -14,5 +14,12 @@ describe('Rng', () => {
     const rng = new Rng(1);
     const seen = new Set(Array.from({ length: 500 }, () => rng.int(1, 6)));
     expect([...seen].sort()).toEqual([1, 2, 3, 4, 5, 6]);
+  });
+});
+
+describe('seedFromUrl', () => {
+  it('lit la graine de l’adresse et ignore une valeur invalide', () => {
+    expect(seedFromUrl('?seed=42')).toBe(42);
+    expect(Number.isInteger(seedFromUrl('?seed=abc'))).toBe(true);
   });
 });

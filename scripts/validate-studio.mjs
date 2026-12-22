@@ -4,7 +4,9 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { listFiles, parseFrontmatter, STUDIO, TEMPLATES } from './lib.mjs';
 
-const SKILLS = ['game-analyzer', 'gameplay-engineer', 'physics-engineer', 'animation-engineer', 'level-designer', 'asset-manager', 'browser-tester', 'multiplayer-engineer', 'game-optimizer', 'game-quality-control'];
+const SKILLS = ['game-analyzer', 'gameplay-engineer', 'physics-engineer', 'animation-engineer', 'level-designer', 'asset-manager', 'browser-tester', 'multiplayer-engineer', 'game-optimizer', 'game-quality-control', 'remake', 'reference-research'];
+/** Skills externes, copiés sans modification : voir THIRD-PARTY.md. */
+const VENDORED = ['web-game-playtest', 'platformer', 'puzzle', 'game-feel', 'camera-systems', 'threejs-debug-profiler'];
 const AGENTS = ['game-analyst', 'gameplay-developer', 'physics-developer', 'visual-developer', 'qa-tester', 'technical-lead'];
 const EXPECTED_TEMPLATES = ['phaser-2d', 'react-sim', 'three-colyseus-multiplayer', 'three-rapier-3d'];
 const TOOLS = new Set(['Agent', 'Read', 'Grep', 'Glob', 'Edit', 'Write', 'Bash', 'Skill', 'WebSearch', 'WebFetch']);
@@ -17,11 +19,16 @@ const sameList = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...
 
 // Skills
 const skillDirs = [...new Set(listFiles(at('.claude/skills')).map((f) => f.split('/')[0]))];
-need(sameList(skillDirs, SKILLS), `Skills attendus : ${SKILLS.join(', ')} ; trouvés : ${skillDirs.join(', ')}`);
+need(sameList(skillDirs, [...SKILLS, ...VENDORED]), `Skills attendus : ${[...SKILLS, ...VENDORED].join(', ')} ; trouvés : ${skillDirs.join(', ')}`);
 for (const name of skillDirs) {
   const where = `.claude/skills/${name}/SKILL.md`;
   if (!existsSync(at(where))) {
     errors.push(`${where} absent`);
+    continue;
+  }
+  if (VENDORED.includes(name)) {
+    need(existsSync(at(`.claude/skills/${name}/LICENSE`)), `${name} : licence absente`);
+    need(read('THIRD-PARTY.md').includes(`\`${name}\``), `${name} : attribution absente de THIRD-PARTY.md`);
     continue;
   }
   const parsed = parseFrontmatter(read(where));
@@ -98,4 +105,4 @@ if (errors.length) {
   console.error(`Atelier : ${errors.length} problème(s)\n- ${errors.join('\n- ')}`);
   process.exit(1);
 }
-console.log(`Atelier valide : ${skillDirs.length} Skills, ${agentNames.length} agents, ${TEMPLATES.length} modèles, ${markdown.length} documents.`);
+console.log(`Atelier valide : ${skillDirs.length} Skills dont ${VENDORED.length} externes, ${agentNames.length} agents, ${TEMPLATES.length} modèles, ${markdown.length} documents.`);

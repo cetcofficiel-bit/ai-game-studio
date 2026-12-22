@@ -1,0 +1,45 @@
+name: Tableau de bord
+on:
+  push:
+    branches: [main]
+    paths: ['remakes/**', 'dashboard/**', 'scripts/**', '.github/workflows/dashboard.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Construire les jeux enregistrés
+        run: |
+          mkdir -p site/preview
+          for file in remakes/*/project.json; do
+            [ -f "$file" ] || continue
+            game=$(jq -r '.game.slug // empty' "$file")
+            [ -n "$game" ] || continue
+            if git fetch --quiet --depth 1 origin "game/$game" && git worktree add --detach "$RUNNER_TEMP/$game" FETCH_HEAD; then
+              if (cd "$RUNNER_TEMP/$game" && npm ci --no-audit --no-fund && npm run build); then
+                cp -r "$RUNNER_TEMP/$game/dist" "site/preview/$game"
+              else
+                echo "::warning::$game ne se construit pas"
+              fi
+            else
+              echo "::warning::branche game/$game absente"
+            fi
+          done
+      - run: node scripts/dashboard.mjs --static site
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deploy
+        uses: actions/deploy-pages@v4

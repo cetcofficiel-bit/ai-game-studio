@@ -1,0 +1,66 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4f5f2, #171a18);
+  --panel: light-dark(#ffffff, #202522);
+  --ink: light-dark(#1c2420, #e8ece9);
+  --muted: light-dark(#5a665f, #9daaa2);
+  --line: light-dark(#d5dad6, #353d38);
+  --accent: light-dark(#0b6b4f, #58c79f);
+  --on-accent: light-dark(#ffffff, #10231b);
+  --alert: light-dark(#a33a16, #f0936f);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+header, main { max-width: 1160px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 1.1rem; margin: 0 0 20px; }
+h2 { font-size: 1.5rem; margin: 0; }
+h3 { font-size: 1.05rem; margin: 0 0 12px; }
+nav h2 { font-size: 1rem; margin-bottom: 8px; }
+a { color: var(--accent); }
+label { font-weight: 600; }
+.row { display: flex; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
+input { flex: 1 1 240px; min-width: 0; font: inherit; font-size: 1.15rem; padding: 12px 14px; border: 1px solid var(--muted); border-radius: 6px; background: var(--panel); color: inherit; }
+button { font: inherit; font-weight: 700; padding: 12px 20px; border: 0; border-radius: 6px; background: var(--accent); color: var(--on-accent); cursor: pointer; }
+button.plain { background: none; color: var(--accent); border: 1px solid currentColor; padding: 8px 14px; font-weight: 600; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#hint, .muted { color: var(--muted); }
+#hint, #message { margin: 4px 0; }
+main { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; border-top: 1px solid var(--line); }
+#projects { list-style: none; margin: 0; padding: 0; }
+#projects a { display: block; padding: 8px 10px; border-radius: 6px; color: inherit; text-decoration: none; }
+#projects a:hover, #projects a[aria-current] { background: var(--panel); }
+#projects a[aria-current] strong { color: var(--accent); }
+#projects strong, #projects span { display: block; overflow-wrap: anywhere; }
+#projects span { color: var(--muted); font-size: .875rem; }
+.title p { margin: 4px 0 0; }
+.block { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+.phases { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; }
+.phases li { border-top: 4px solid var(--line); padding-top: 6px; }
+.phases b, .phases span, .phases small { display: block; overflow-wrap: anywhere; }
+.phases b { font-size: .92rem; }
+.phases span, .phases small { color: var(--muted); font-size: .85rem; }
+.phases [data-state="fait"], .phases [data-state="en cours"] { border-color: var(--accent); }
+.phases [data-state="en cours"] { border-top-style: dashed; }
+.phases [data-state="bloqué"] { border-color: var(--alert); }
+.activity { background: var(--panel); border-radius: 6px; padding: 4px 16px; margin-bottom: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 6px; background: #000; display: block; margin-bottom: 8px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px 40px; }
+.stat b { display: block; font-size: 2rem; line-height: 1.2; }
+.stat span { color: var(--muted); font-size: .9rem; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
+.issues { padding-left: 20px; }
+.issues b { color: var(--alert); }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82rem; background: var(--panel); padding: 10px; border-radius: 6px; }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.shots img { width: 100%; border-radius: 6px; border: 1px solid var(--line); }
+details { border-bottom: 1px solid var(--line); }
+summary { padding: 10px 0; cursor: pointer; font-weight: 600; }
+.doc { padding-bottom: 16px; overflow-wrap: anywhere; }
+blockquote { margin: 8px 0; color: var(--muted); }
+@media (max-width: 760px) {
+  header, main { padding: 16px; }
+  main { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .row button { flex: 1 1 100%; }
+}

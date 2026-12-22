@@ -11,7 +11,7 @@ import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 const LEASE_MS = 20 * 60 * 1000;
 /** Agents limités à certains chemins. Les autres écrivent partout dans le projet. */
 const SCOPES = {
-  'game-analyst': /^docs\//,
+  'game-analyst': /^(docs|remakes)\//,
   'qa-tester': /^(tests\/|docs\/(QA-REPORT|STATUS)\.md$)/,
 };
 

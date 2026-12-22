@@ -10,6 +10,8 @@ export interface GameBridge {
 declare global {
   interface Window {
     __GAME__?: GameBridge;
+    /** Même état en texte, lu par le Skill web-game-playtest. */
+    render_game_to_text?: () => string;
   }
 }
 
@@ -20,5 +22,6 @@ declare global {
 export function exposeBridge(bridge: Omit<GameBridge, 'ready'>): void {
   if (import.meta.env.MODE !== 'production') {
     window.__GAME__ = { ready: true, ...bridge };
+    window.render_game_to_text = () => JSON.stringify(bridge.snapshot());
   }
 }

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI GAME STUDIO</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>AI GAME STUDIO</h1>
+    <form id="launch">
+      <label for="name">Nom du jeu de référence</label>
+      <div class="row">
+        <input id="name" name="name" required maxlength="60" autocomplete="off" placeholder="Bike Race">
+        <button type="submit">LANCER UN REMAKE</button>
+      </div>
+      <p id="hint">Le studio crée un jeu original au gameplay fidèle : nom, dessins, niveaux et musique sont nouveaux.</p>
+      <p id="message" role="status"></p>
+    </form>
+  </header>
+  <main>
+    <nav aria-label="Historique des projets">
+      <h2>Projets</h2>
+      <ul id="projects"></ul>
+    </nav>
+    <section id="detail" aria-live="off"></section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

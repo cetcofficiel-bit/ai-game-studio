@@ -1,6 +1,6 @@
 {
   "name": "ai-game-studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -9,6 +9,8 @@
   "scripts": {
     "create-game": "node scripts/create-game.mjs",
     "sync-game": "node scripts/sync-game.mjs",
+    "remake": "node scripts/remake.mjs",
+    "studio": "node scripts/dashboard.mjs",
     "validate": "node scripts/validate-studio.mjs",
     "test": "node --test tests/*.test.mjs",
     "verify:templates": "node scripts/verify-templates.mjs"

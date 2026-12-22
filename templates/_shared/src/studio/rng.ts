@@ -34,3 +34,9 @@ export class Rng {
     return this.state;
   }
 }
+
+/** Graine imposée par `?seed=42` pour rejouer une partie ; sinon, graine au hasard. */
+export function seedFromUrl(search: string = window.location.search): number {
+  const text = new URLSearchParams(search).get('seed');
+  return text !== null && /^\d{1,10}$/.test(text) ? Number(text) >>> 0 : Math.floor(Math.random() * 0x100000000);
+}

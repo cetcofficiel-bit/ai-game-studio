@@ -14,7 +14,7 @@ Jeu navigateur créé avec AI GAME STUDIO, modèle `__TEMPLATE__`.
 
 ## Organisation du travail
 - La session principale tient le rôle de **Technical Lead** : elle suit `.claude/agents/technical-lead.md`, découpe la mission et délègue aux agents de `.claude/agents/`.
-- Les dix Skills de `.claude/skills/` portent les procédures. Charger celui qui correspond avant de commencer.
+- Les Skills de `.claude/skills/` portent les procédures. Charger celui qui correspond avant de commencer.
 - Un fichier n'a qu'un seul auteur à la fois. Un hook refuse l'édition d'un fichier déjà pris par un autre agent.
 - `src/studio/`, `scripts/studio/`, `playwright.studio.ts` et `.claude/` (sauf `rules/engine.md`) viennent de l'atelier. Corriger là-bas, puis synchroniser.
 

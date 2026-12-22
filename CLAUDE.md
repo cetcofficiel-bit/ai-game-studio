@@ -10,10 +10,15 @@ Atelier qui produit des jeux navigateur. **Ce dépôt ne contient aucun jeu** : 
 
 Les scripts n'ont aucune dépendance : pas de `npm install` à la racine.
 
+- `npm run remake` : suivi d'un remake (`start`, `check`, `create`, `test`, `save`…). `npm run studio` : tableau de bord.
+
+## Remakes
+Demande de remake, ou nom de jeu à reconstruire : charger le Skill `remake`. Le résultat est un jeu original au gameplay fidèle, jamais une copie des noms, dessins, niveaux ou musiques. Les données vont dans `remakes/<projet>/`, le jeu dans `../remake-games/` puis sur la branche `game/<jeu>`.
+
 ## Où modifier quoi
 - `templates/_shared/` : commun à tous les jeux (`src/studio/`, tests, Playwright, workflows, `CLAUDE.template.md`).
 - `templates/<modèle>/` : propre à un moteur. Un fichier de même nom remplace celui de `_shared`.
-- `.claude/` : Skills, agents, règles et hooks. Ils servent ici **et** sont copiés dans chaque jeu : rester général.
+- `.claude/` : Skills, agents, règles et hooks. Ils servent ici **et** sont copiés dans chaque jeu : rester général. Les Skills externes ne se modifient pas (`THIRD-PARTY.md`).
 - Jetons remplacés à la création : `__GAME_SLUG__`, `__GAME_TITLE__`, `__TEMPLATE__`.
 
 ## Règles

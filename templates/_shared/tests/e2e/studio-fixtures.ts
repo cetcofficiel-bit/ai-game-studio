@@ -1,3 +1,5 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { test as base, expect, type Page } from '@playwright/test';
 import type { GameBridge } from '../../src/studio/test-bridge';
 
@@ -7,8 +9,28 @@ declare global {
   }
 }
 
+/** Enregistre une valeur mesurée en jeu. L'atelier la compare à `spec.json`. */
+export type Measure = (id: string, value: number | boolean) => void;
+
+const results = (folder: string): string => {
+  const dir = join('test-results', folder);
+  mkdirSync(dir, { recursive: true });
+  return dir;
+};
+
 /** Échoue si une page affiche une erreur ou rate une requête pendant le test. */
-export const test = base.extend<{ failOnPageErrors: void }>({
+export const test = base.extend<{ failOnPageErrors: void; measure: Measure }>({
+  // eslint-disable-next-line no-empty-pattern
+  measure: async ({}, provide, info) => {
+    await provide((id, value) => {
+      if (!/^[a-z][a-z0-9-]*$/.test(id)) throw new Error(`Identifiant de mesure invalide : ${id}`);
+      const { name: project } = info.project;
+      writeFileSync(
+        join(results('measurements'), `${id}.${project}.json`),
+        JSON.stringify({ id, value, project, test: info.title }),
+      );
+    });
+  },
   failOnPageErrors: [
     async ({ page }, use) => {
       const problems: string[] = [];
@@ -27,6 +49,12 @@ export const test = base.extend<{ failOnPageErrors: void }>({
 });
 
 export { expect };
+
+/** Garde une image de la partie pour le rapport de fidélité. */
+export async function capture(page: Page, name: string): Promise<void> {
+  if (!/^[a-z][a-z0-9-]*$/.test(name)) throw new Error(`Nom de capture invalide : ${name}`);
+  await page.screenshot({ path: join(results('captures'), `${name}.${test.info().project.name}.png`) });
+}
 
 export async function openGame(page: Page, path = './'): Promise<void> {
   await page.goto(path);
